@@ -389,6 +389,27 @@ should require explicit user confirmation before execution.
 
 ## Status
 
+## InnovateX Web Integration
+
+VEGA can be used as the assistant backend for an InnovateX web workspace.
+
+Start Ollama, then run:
+
+```powershell
+cd C:\Users\Sumit\Vega
+python api_server.py
+```
+
+The local API listens at `http://127.0.0.1:8765`:
+
+- `GET /health`
+- `POST /chat`
+- `POST /capture-notes`
+
+The InnovateX React app sends the current synthetic case context with each chat
+question. If the API is unavailable, the interface remains usable with its local
+demo fallback responses.
+
 VEGA is currently under active development.
 
 The current version is an experimental desktop AI assistant and should not be considered production-ready.
