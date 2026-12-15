@@ -118,6 +118,8 @@ from vision_scanner import(
     camera_available
 )
 
+from vega_events import notify_wake_detected
+
 recognizer = sr.Recognizer()
 
 recognizer.dynamic_energy_threshold = True
@@ -380,8 +382,11 @@ def speak_with_interrupt(text):
 def wait_for_wake_word():
 
     print(
-        "\nVEGA sleeping..."
+        "\nVEGA activated..."
     )
+    
+    notify_wake_detected()
+    return
 
     wake_words = [
         "vega",
